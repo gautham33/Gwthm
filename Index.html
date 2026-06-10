@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gautham // Dev Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --bg-main: #0a0812;
+            --bg-surface: rgba(18, 16, 32, 0.6);
+            --bg-card: rgba(25, 22, 44, 0.75);
+            --border-color: rgba(255, 255, 255, 0.08);
+            --border-hover: rgba(138, 92, 246, 0.4);
+            
+            /* UI Accents */
+            --accent: #8a5cf6;       /* Cyber Purple */
+            --accent-glow: rgba(138, 92, 246, 0.15);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-primary);
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 40px 20px;
+            /* Tech matrix subtle background grid pattern */
+            background-image: 
+                linear-gradient(rgba(138, 92, 246, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(138, 92, 246, 0.03) 1px, transparent 1px);
+            background-size: 20px 20px;
+        }
+
+        .portfolio-card {
+            width: 100%;
+            max-width: 480px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 32px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        /* Developer Header Profile */
+        .profile-header {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            margin-bottom: 16px;
+        }
+
+        .avatar {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            border: 2px solid var(--border-color);
+            object-fit: cover;
+            padding: 4px;
+            background: var(--bg-main);
+            transition: border-color 0.3s ease;
+        }
+
+        /* Status indicator tag */
+        .status-badge {
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            background: #10b981;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            border: 2px solid var(--bg-main);
+            box-shadow: 0 0 10px #10b981;
+        }
+
+        .portfolio-card:hover .avatar {
+            border-color: var(--accent);
+        }
+
+        .name {
+            font-size: 1.75rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            margin-bottom: 4px;
+            background: linear-gradient(135deg, #fff 0%, var(--text-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .role-tag {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .terminal-bio {
+            font-family: 'JetBrains Mono', monospace;
+            background: rgba(0, 0, 0, 0.25);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: var(--text-secondary);
+            text-align: left;
+            width: 100%;
+        }
+
+        .terminal-prefix {
+            color: var(--accent);
+        }
+
+        /* Link Grid System */
+        .section-label {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-label::after {
+            content: '';
+            flex-grow: 1;
+            height: 1px;
+            background: var(--border-color);
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .dev-link-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dev-link-card:hover {
+            transform: translateY(-2px);
+            border-color: var(--border-hover);
+            background: rgba(138, 92, 246, 0.03);
+            box-shadow: 0 8px 20px var(--accent-glow);
+        }
+
+        .icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--text-secondary);
+            margin-right: 16px;
+            transition: all 0.2s ease;
+        }
+
+        /* Hover states shifting custom icon colors dynamically */
+        .dev-link-card:hover .icon-box {
+            color: #fff;
+            border-color: transparent;
+        }
+        .dev-link-card:hover .icon-box.instagram { background: #e1306c; }
+        .dev-link-card:hover .icon-box.whatsapp { background: #25d366; }
+        .dev-link-card:hover .icon-box.email { background: #ea4335; }
+        .dev-link-card:hover .icon-box.snapchat { background: #fffc00; color: #000; }
+
+        .meta-box {
+            flex-grow: 1;
+            text-align: left;
+        }
+
+        .platform-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .platform-desc {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+
+        .arrow-action {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            transform: translateX(0);
+            transition: transform 0.2s ease, color 0.2s ease;
+        }
+
+        .dev-link-card:hover .arrow-action {
+            color: var(--accent);
+            transform: translateX(4px);
+        }
+
+        /* Footer Console info */
+        footer {
+            text-align: center;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 24px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="portfolio-card">
+        <header class="profile-header">
+            <div class="avatar-wrapper">
+                <img class="avatar" src="IMG-20260607-WA0350-01.jpeg" alt="Gautham Profile Asset">
+                <div class="status-badge"></div>
+            </div>
+            <h1 class="name">Gautham</h1>
+            <div class="role-tag">@_gwthm_ // Independent Dev</div>
+            
+            <div class="terminal-bio">
+                <span class="terminal-prefix">~$</span> Build, deploy, break, repeat. Currently engineering sandbox environments & game engines. Let's connect.
+            </div>
+        </header>
+
+        <main>
+            <div class="section-label">Endpoint Directories</div>
+            
+            <div class="links-grid">
+                <a href="https://www.instagram.com/_.gwthm_/" target="_blank" class="dev-link-card">
+                    <div class="icon-box instagram"><i class="fa-brands fa-instagram"></i></div>
+                    <div class="meta-box">
+                        <div class="platform-title">Instagram</div>
+                        <div class="platform-desc">Logs, updates & social captures</div>
+                    </div>
+                    <div class="arrow-action"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <a href="https://wa.me/919074759536" target="_blank" class="dev-link-card">
+                    <div class="icon-box whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+                    <div class="meta-box">
+                        <div class="platform-title">WhatsApp Messaging</div>
+                        <div class="platform-desc">Direct line for instant protocols</div>
+                    </div>
+                    <div class="arrow-action"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <a href="mailto:ssgautham66@gmail.com" class="dev-link-card">
+                    <div class="icon-box email"><i class="fa-solid fa-envelope"></i></div>
+                    <div class="meta-box">
+                        <div class="platform-title">Secure SMTP Email</div>
+                        <div class="platform-desc">ssgautham66@gmail.com</div>
+                    </div>
+                    <div class="arrow-action"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+
+                <a href="https://www.snapchat.com/add/gautham_s5?share_id=yn_gwlAyFy8&locale=en-US" target="_blank" class="dev-link-card">
+                    <div class="icon-box snapchat"><i class="fa-brands fa-snapchat"></i></div>
+                    <div class="meta-box">
+                        <div class="platform-title">Snapchat Network</div>
+                        <div class="platform-desc">Ping active node: @gautham_s5</div>
+                    </div>
+                    <div class="arrow-action"><i class="fa-solid fa-chevron-right"></i></div>
+                </a>
+            </div>
+        </main>
+
+        <footer>
+            <span>Runtime: v2.0.26 // Secure Connection</span>
+        </footer>
+    </div>
+
+</body>
+              </html>
